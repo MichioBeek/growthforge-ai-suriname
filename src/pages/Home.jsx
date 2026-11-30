@@ -59,8 +59,8 @@ function Nav() {
   return (
     <header className="relative z-10" style={{ height: 'var(--nav-h)' }}>
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-5 sm:px-6">
-        <a href="/" className="flex items-center gap-2.5" aria-label="Omzetto, naar de homepage">
-          <Logo className="h-9 w-9" />
+        <a href="/" className="flex items-center gap-2" aria-label="Omzetto, naar de homepage">
+          <Logo bare className="h-7 w-7 text-ion" />
           <span className="font-sora text-[21px] font-bold tracking-[-0.03em] text-ice">omzetto</span>
         </a>
         <nav className="flex items-center gap-7">
