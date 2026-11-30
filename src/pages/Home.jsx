@@ -1,4 +1,17 @@
-import { MessageCircle, ArrowUpRight, ArrowDown, Check } from 'lucide-react'
+import {
+  MessageCircle,
+  ArrowUpRight,
+  ArrowDown,
+  Check,
+  ShoppingBag,
+  CalendarCheck,
+  CalendarDays,
+  LayoutDashboard,
+  Clock,
+  BellRing,
+  Star,
+  Globe,
+} from 'lucide-react'
 import Logo from '../components/Logo.jsx'
 import Footer from '../components/Footer.jsx'
 import Reviews, { StarRating, AVERAGE_RATING } from '../components/Reviews.jsx'
@@ -275,6 +288,84 @@ function Herkenning() {
           </div>
         </div>
       </div>
+    </section>
+  )
+}
+
+// Only services we have really built (vault: SOP - Client Build Playbooks).
+// Betalingsherinneringen = our own HQ dunning ladder (built 2026-10-03).
+const DIENSTEN = [
+  {
+    icon: ShoppingBag,
+    naam: 'WhatsApp-bot voor bestellingen',
+    tekst: 'Neemt bestellingen aan via WhatsApp, met de juiste prijzen, en zet ze meteen in uw systeem.',
+  },
+  {
+    icon: CalendarCheck,
+    naam: 'WhatsApp-bot voor afspraken',
+    tekst: 'Klanten maken zelf een afspraak via WhatsApp, ook als u aan het werk bent.',
+  },
+  {
+    icon: CalendarDays,
+    naam: 'Online boeken',
+    tekst: 'Klanten kiezen online een tijd en een medewerker. De afspraak staat meteen in de agenda.',
+  },
+  {
+    icon: LayoutDashboard,
+    naam: 'Eigenaarspaneel',
+    tekst: "Al uw bestellingen op één scherm. U past zelf uw menu, prijzen en foto's aan.",
+  },
+  {
+    icon: Clock,
+    naam: 'Personeel inklokken',
+    tekst: 'Uw personeel klokt in op de werkplek. U ziet wie er was, waar en hoe lang.',
+  },
+  {
+    icon: BellRing,
+    naam: 'Betalingsherinneringen',
+    tekst: 'Klanten krijgen vanzelf een herinnering via WhatsApp als er nog iets open staat.',
+  },
+  {
+    icon: Star,
+    naam: 'Google reviews',
+    tekst: 'Na elke afspraak krijgt de klant vanzelf de vraag om een review achter te laten.',
+  },
+  {
+    icon: Globe,
+    naam: 'Website',
+    tekst: 'Een eigen website waar klanten zien wat u doet en u meteen via WhatsApp bereiken.',
+  },
+]
+
+function Diensten() {
+  const ref = useReveal()
+  return (
+    <section id="diensten" ref={ref} className="mx-auto max-w-6xl scroll-mt-6 px-5 pb-20 sm:px-6 md:pb-28">
+      <div className="reveal max-w-2xl">
+        <h2 className="font-sora text-[32px] font-bold leading-[1.08] tracking-[-0.035em] text-ice md:text-[46px]">
+          Wat wij voor uw zaak bouwen
+        </h2>
+        <p className="mt-4 text-[17px] leading-relaxed text-platinum">
+          U kiest wat uw zaak nodig heeft. In het adviesgesprek kijken wij samen wat eerst moet.
+        </p>
+      </div>
+      <ul className="mt-10 grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
+        {DIENSTEN.map(({ icon: Icon, naam, tekst }, i) => (
+          <li
+            key={naam}
+            className="reveal flex gap-4 border-t border-ice/10 py-6 lg:flex-col lg:gap-0 lg:pb-8"
+            style={{ '--d': `${(i % 4) * 0.06}s` }}
+          >
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-ion/10 text-ion">
+              <Icon className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div className="lg:mt-5">
+              <h3 className="font-sora text-[18px] font-semibold leading-snug tracking-[-0.01em] text-ice">{naam}</h3>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-platinum">{tekst}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
@@ -574,6 +665,7 @@ export default function Home() {
       <Klanten />
       <ReviewStrip />
       <Herkenning />
+      <Diensten />
       <Werkwijze />
       <OnsWerk />
       <Reviews />
