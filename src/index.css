@@ -196,7 +196,7 @@ html.hide-chat-widget #ai-chat-widget-host-6a5f953015299b7136a9aee8 {
 
 /* Ambient watermark ring behind the hero, barely-there, very slow spin */
 @keyframes omz-spin { to { transform: rotate(360deg); } }
-.ring-ambient { animation: omz-spin 90s linear infinite; }
+.ring-ambient { animation: omz-spin 40s linear infinite; }
 
 /* Scroll reveals: .reveal hidden until IntersectionObserver adds .is-visible */
 .reveal {

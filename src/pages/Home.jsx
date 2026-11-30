@@ -107,8 +107,7 @@ function Hero() {
       <svg
         viewBox="0 0 72 72"
         aria-hidden="true"
-        className="ring-ambient pointer-events-none absolute -right-24 top-[8%] hidden md:block"
-        style={{ opacity: 0.06, width: 'min(66svh, 580px)', height: 'min(66svh, 580px)' }}
+        className="ring-ambient pointer-events-none absolute -right-20 top-[1%] h-[300px] w-[300px] opacity-[0.16] md:-right-24 md:top-[8%] md:h-[min(66svh,580px)] md:w-[min(66svh,580px)] md:opacity-[0.13]"
       >
         <g transform="translate(4,6)">
           <path d="M 32 4 A 28 28 0 1 0 59.5 36" fill="none" stroke="#0e7a55" strokeWidth="6" strokeLinecap="round" />
