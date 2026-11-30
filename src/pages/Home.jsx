@@ -18,6 +18,7 @@ import Reviews, { StarRating, AVERAGE_RATING } from '../components/Reviews.jsx'
 import { LOGO_ITEMS } from '../components/TrustedBy.jsx'
 import { REVIEWS } from '../data/reviews.js'
 import { buildWhatsAppLink } from '../constants.js'
+import GoogleLogo from '../components/GoogleLogo.jsx'
 import useReveal from '../lib/useReveal.js'
 
 // Omzetto homepage, "Tijd om uw zaak te upgraden" (Dec 2026). Continues the
@@ -36,7 +37,7 @@ const WA_LINK_LOS = buildWhatsAppLink('Hoi, ik wil een website of een WhatsApp b
 // Real count, from the vault (clients with status active or churned, 2026-11-30).
 const ZAKEN_COUNT = 17
 
-function WaButton({ children, href = WA_LINK, tone = 'ion' }) {
+function WaButton({ children, href = WA_LINK, tone = 'ion', className = '' }) {
   const tones = {
     ion: 'bg-ion text-white hover:bg-[#0b6747]',
     mint: 'bg-plasma text-forest hover:bg-[#5fe4b0]',
@@ -46,7 +47,7 @@ function WaButton({ children, href = WA_LINK, tone = 'ion' }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={`inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-4 font-sora text-[16px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ion ${tones[tone]}`}
+      className={`inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-4 font-sora text-[16px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ion ${tones[tone]} ${className}`}
     >
       <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
       {children}
@@ -90,6 +91,9 @@ function Nav() {
     </header>
   )
 }
+
+const HERO_SECONDARY =
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-ice/15 bg-white/70 px-3 py-[15px] font-sora text-[14px] font-semibold text-ice transition-colors hover:border-ion hover:text-ion focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ion sm:px-6 sm:text-[15px]'
 
 // Hero = one screen minus the navbar. Type sizes follow the viewport HEIGHT
 // as well as the width (min of vw/svh), so a short laptop screen (1000x531)
@@ -139,15 +143,26 @@ function Hero() {
           betalingen in één systeem.
         </p>
         <div
-          className="hero-enter flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6"
+          className="hero-enter flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3"
           style={{ '--d': '0.3s', marginTop: 'clamp(20px, 4.6svh, 44px)' }}
         >
-          <WaButton>Stuur ons een WhatsApp</WaButton>
-          <p className="text-[14px] leading-snug text-platinum">
-            Voor zaken met 3 of meer
-            <br className="hidden sm:block" /> mensen in dienst.
-          </p>
+          <WaButton className="w-full sm:w-auto">Stuur ons een WhatsApp</WaButton>
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">
+            <a href="#reviews" className={HERO_SECONDARY}>
+              <GoogleLogo className="h-[18px] w-[18px] shrink-0" />
+              {AVERAGE_RATING.toFixed(1).replace('.', ',')} op Google
+            </a>
+            <a href="#werk" className={HERO_SECONDARY}>
+              Bekijk ons werk
+            </a>
+          </div>
         </div>
+        <p
+          className="hero-enter text-[14px] leading-snug text-platinum"
+          style={{ '--d': '0.4s', marginTop: 'clamp(12px, 2.4svh, 20px)' }}
+        >
+          Voor zaken met 3 of meer mensen in dienst.
+        </p>
       </div>
     </section>
   )
