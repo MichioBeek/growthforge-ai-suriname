@@ -56,23 +56,31 @@ function WaButton({ children, href = WA_LINK, tone = 'ion', className = '' }) {
   )
 }
 
-// Sticky navbar: transparent on top of the hero, a light frosted bar with a
-// thin line once the page scrolls.
+// Navbar scrolls away as normal; only the logo stays. Once the page scrolls, a
+// small frosted chip with the logo sits in the same top-left spot.
 function Nav() {
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const onScroll = () => setScrolled(window.scrollY > 40)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
   return (
-    <header
-      className={`sticky top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
-        scrolled ? 'border-ice/10 bg-void/85 backdrop-blur-md' : 'border-transparent bg-transparent'
+    <>
+    <a
+      href="#top"
+      aria-hidden={!scrolled}
+      tabIndex={scrolled ? 0 : -1}
+      onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0 }) }}
+      className={`fixed left-3 top-3 z-40 flex items-center gap-2 rounded-full bg-void/80 py-2 pl-2.5 pr-4 shadow-[0_1px_8px_rgba(20,32,26,0.08)] backdrop-blur-md transition-opacity duration-300 sm:left-4 ${
+        scrolled ? 'opacity-100' : 'pointer-events-none opacity-0'
       }`}
-      style={{ height: 'var(--nav-h)' }}
     >
+      <Logo bare className="h-6 w-6 text-ion" />
+      <span className="font-sora text-[18px] font-bold tracking-[-0.03em] text-ice">omzetto</span>
+    </a>
+    <header id="top" className="relative z-10" style={{ height: 'var(--nav-h)' }}>
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-5 sm:px-6">
         <a href="/" className="flex items-center gap-2" aria-label="Omzetto, naar de homepage">
           <Logo bare className="h-7 w-7 text-ion" />
@@ -104,6 +112,7 @@ function Nav() {
         </nav>
       </div>
     </header>
+    </>
   )
 }
 
