@@ -4,9 +4,9 @@ import { CONTACT_EMAIL, WHATSAPP_LINK, WHATSAPP_NUMBER } from '../constants.js'
 import Logo from './Logo.jsx'
 
 const NAV_LINKS = [
-  { label: 'Diensten', href: '#diensten' },
-  { label: 'Werkwijze', href: '#werkwijze' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Werkwijze', href: '/#werkwijze' },
+  { label: 'Ons werk', href: '/#werk' },
+  { label: 'Reviews', href: '/#reviews' },
 ]
 
 const LEGAL_LINKS = [
@@ -35,23 +35,14 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-platinum opacity-90">
-              Systemen die je omzet laten groeien, voor ondernemers in Suriname.
+              Wij automatiseren hoe uw zaak loopt: bestellingen, personeel en betalingen. Voor
+              zaken in Suriname.
             </p>
-
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-platinum/15 bg-carbon px-4 py-2">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
-              </span>
-              <span className="mono-label text-[12px] text-ice md:text-[13px]">
-                Systeem Operationeel
-              </span>
-            </div>
           </div>
 
           <div>
-            <h4 className="mono-label text-[12px] text-platinum opacity-90 md:text-[13px]">
-              NAVIGATIE
+            <h4 className="font-sora text-[14px] font-semibold text-platinum">
+              Pagina
             </h4>
             <ul className="mt-5 space-y-3">
               {NAV_LINKS.map((link) => (
@@ -65,14 +56,14 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mono-label text-[12px] text-platinum opacity-90 md:text-[13px]">
-              CONTACT
+            <h4 className="font-sora text-[14px] font-semibold text-platinum">
+              Contact
             </h4>
             <ul className="mt-5 space-y-3">
               <li>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="link-lift inline-flex items-center gap-2 text-[15px] text-ice opacity-95"
+                  className="inline-flex items-center gap-2 text-[15px] text-ice transition-colors hover:text-ion"
                 >
                   <Mail className="h-4 w-4 text-platinum" aria-hidden="true" />
                   {CONTACT_EMAIL}
@@ -83,7 +74,7 @@ export default function Footer() {
                   href={WHATSAPP_LINK}
                   target="_blank"
                   rel="noreferrer"
-                  className="link-lift inline-flex items-center gap-2 text-[15px] text-ice opacity-95"
+                  className="inline-flex items-center gap-2 text-[15px] text-ice transition-colors hover:text-ion"
                 >
                   <MessageCircle className="h-4 w-4 text-platinum" aria-hidden="true" />
                   {WHATSAPP_NUMBER}

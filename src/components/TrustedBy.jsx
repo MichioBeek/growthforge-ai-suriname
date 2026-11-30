@@ -30,7 +30,7 @@ const EXTRA_CLIENT_LOGOS = [
   { label: 'SPF Catering', logo: '/logos/spf-catering.png', w: 647, h: 720 },
 ]
 
-const LOGO_ITEMS = [
+export const LOGO_ITEMS = [
   ...REVIEWS.filter((r) => CLIENT_LOGOS[r.business]).map((r) => ({
     label: r.business,
     logo: CLIENT_LOGOS[r.business].src,
