@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import {
   MessageCircle,
   ArrowUpRight,
@@ -55,9 +56,23 @@ function WaButton({ children, href = WA_LINK, tone = 'ion', className = '' }) {
   )
 }
 
+// Sticky navbar: transparent on top of the hero, a light frosted bar with a
+// thin line once the page scrolls.
 function Nav() {
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   return (
-    <header className="relative z-10" style={{ height: 'var(--nav-h)' }}>
+    <header
+      className={`sticky top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
+        scrolled ? 'border-ice/10 bg-void/85 backdrop-blur-md' : 'border-transparent bg-transparent'
+      }`}
+      style={{ height: 'var(--nav-h)' }}
+    >
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-5 sm:px-6">
         <a href="/" className="flex items-center gap-2" aria-label="Omzetto, naar de homepage">
           <Logo bare className="h-7 w-7 text-ion" />

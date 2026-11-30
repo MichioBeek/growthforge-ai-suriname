@@ -12,7 +12,7 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -24,7 +24,7 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ---------- Neural Chrome shared utilities ---------- */
@@ -233,5 +233,6 @@ html.hide-chat-widget #ai-chat-widget-host-6a5f953015299b7136a9aee8 {
 @media (prefers-reduced-motion: reduce) { .korting-pop { animation: none; } }
 
 /* Homepage navbar height, used by the hero: calc(100svh - var(--nav-h)) */
+html { scroll-padding-top: 84px; }
 .omz-home { --nav-h: 68px; }
 @media (min-width: 768px) { .omz-home { --nav-h: 76px; } }
