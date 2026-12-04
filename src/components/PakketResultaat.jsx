@@ -100,19 +100,10 @@ export default function PakketResultaat({ businessName, categoryLabel, category,
               {tier.tagline}
             </p>
 
-            <div className="mt-5 flex flex-wrap items-end gap-2">
-              <span className="font-sora text-3xl font-bold text-ice md:text-4xl">
-                {tier.setupPrice}
-              </span>
-              {tier.monthlyPrice && (
-                <span className="mb-1 text-[13.5px] text-platinum opacity-90 md:text-[14px]">
-                  + {tier.monthlyPrice}
-                </span>
-              )}
-            </div>
+            {/* No prices on the site (Michio 2026-12-03): the price comes in the call. */}
 
             <ul className="mt-6 flex-1 space-y-2.5">
-              {tier.features.map((feature) => (
+              {tier.features.filter((feature) => !/\$|SRD/.test(feature)).map((feature) => (
                 <li key={feature} className="flex items-start gap-2.5">
                   <Check className={['mt-0.5 h-4 w-4 shrink-0', accent.check].join(' ')} strokeWidth={2.5} aria-hidden="true" />
                   <span className="text-[13.5px] leading-snug text-ice opacity-90 md:text-[14px]">

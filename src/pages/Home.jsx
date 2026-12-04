@@ -412,7 +412,7 @@ const STAPPEN = [
   {
     titel: 'Adviesgesprek',
     tekst: 'Wij komen bij u op de zaak en kijken een uur hoe alles loopt, van bestelling tot betaling.',
-    extra: 'SRD 1000. Start u daarna met ons, dan gaat dit van de prijs af.',
+    extra: 'Start u daarna met ons, dan gaat het adviesgesprek van de prijs af.',
   },
   {
     titel: 'Plan op papier',
@@ -629,7 +629,7 @@ function OnsWerk() {
 }
 
 // Track 1: fixed-price products, for sale to anyone. Kept quiet on purpose.
-// Prices = SOP - Prijskaart Q4 2026 (vault).
+// No prices on the site (Michio 2026-12-03): the price comes in the call.
 function LosseProducten() {
   const ref = useReveal()
   return (
@@ -657,15 +657,14 @@ function LosseProducten() {
             <div className="rounded-[1.5rem] bg-carbon p-6">
               <h3 className="font-sora text-[18px] font-semibold text-ice">Website</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-platinum">
-                $150, $400 of $750, afhankelijk van hoeveel pagina's en hoeveel maatwerk u wilt.
-                Hosting is $15 per maand.
+                Van een paar pagina's tot volledig maatwerk. Wij kijken samen wat bij uw zaak past.
               </p>
             </div>
             <div className="rounded-[1.5rem] bg-carbon p-6">
               <h3 className="font-sora text-[18px] font-semibold text-ice">WhatsApp boekingsbot</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-platinum">
-                $150 in totaal. U betaalt $50 om te starten en de rest van $100 pas als het werkt.
-                Daarna $50 per maand, met 5.000 berichten inbegrepen.
+                Klanten maken zelf een afspraak via WhatsApp, ook als u druk bent. U betaalt de rest pas
+                als het werkt.
               </p>
             </div>
           </div>
