@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reviews | Omzetto</title>
+<meta name="description" content="Wat klanten zeggen over Omzetto: 4,7 uit 7 reviews op Google.">
+<link rel="icon" href="/home/omzetto-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Sora:wght@700&display=swap" rel="stylesheet">
+<!-- Same look as index.html. Texts come word for word from src/data/reviews.js. -->
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:Montserrat,system-ui,sans-serif;background:#fff;color:#0b0b0b;line-height:1.5}
+  a{color:inherit}
+  :focus-visible{outline:3px solid #12a065;outline-offset:3px}
+  .w{max-width:1180px;margin:0 auto;padding:0 20px}
+  .nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e4e4e4}
+  .nav .in{max-width:1220px;margin:0 auto;padding:0 20px;height:62px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:Sora,Montserrat,sans-serif;font-weight:700;font-size:21px;letter-spacing:-.03em}
+  .logo img{width:24px;height:24px;display:block}
+  .back{font-size:16px;font-weight:600;text-decoration:none;padding:8px 0}
+  .back:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+  header.h{padding:clamp(56px,8vw,120px) 0 clamp(36px,5vw,72px)}
+  h1{font-size:clamp(40px,8.6vw,112px);line-height:.98;letter-spacing:-.03em;font-weight:900;text-transform:uppercase;text-wrap:balance}
+  .score{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:clamp(16px,1.6vw,20px);font-weight:600;color:#3d3d3d}
+  .score svg{width:24px;height:24px;flex:none}
+  article{border-top:1px solid #dedede;padding:clamp(30px,4vw,56px) 0;display:grid;gap:18px}
+  .who h2{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+  .who p{font-size:16px;color:#5c5c5c}
+  .stars{margin-top:8px;color:#12a065;font-size:19px;letter-spacing:2px;line-height:1}
+  .stars s{color:#d4d4d4;text-decoration:none}
+  blockquote{font-size:clamp(18px,1.75vw,23px);line-height:1.55;font-weight:500;max-width:36em}
+  .end{background:#0b0b0b;color:#fff;text-align:center;padding:clamp(72px,10vw,150px) 0;margin-top:clamp(20px,4vw,50px)}
+  .end h2{font-size:clamp(36px,7vw,92px);line-height:1;letter-spacing:-.03em;font-weight:900;text-transform:uppercase;text-wrap:balance}
+  .btn{display:flex;justify-content:center;max-width:420px;margin:clamp(28px,4vw,48px) auto 0;background:#35d99a;color:#0b0b0b;border-radius:999px;padding:20px 28px;font-size:clamp(17px,1.6vw,20px);font-weight:800;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;transition:background-color .15s}
+  .btn:hover{background:#5ce6b0}
+  @media (min-width:860px){ article{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:40px} }
+  /* compact (2026-12-23): two columns on a computer, long reviews cut off with "Lees meer" */
+  header.h{padding:clamp(36px,4.5vw,64px) 0 clamp(22px,2.6vw,36px)}
+  h1{font-size:clamp(34px,5.6vw,72px)}
+  main>.w{display:grid}
+  article{display:block;padding:22px 0}
+  .who{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:16px}
+  .who h2{font-size:17px} .who p{font-size:15px;grid-row:2} .stars{margin:0;font-size:16px}
+  blockquote{margin-top:10px;font-size:16px;font-weight:400;line-height:1.55;color:#333}
+  .long blockquote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .long.open blockquote{display:block}
+  .read{font:inherit;font-size:15px;font-weight:600;color:#0e7a55;background:none;border:0;padding:6px 0 0;cursor:pointer}
+  .end{padding:clamp(52px,6vw,90px) 0;margin-top:20px}
+  .end h2{font-size:clamp(30px,4.6vw,60px)}
+  .btn{margin-top:26px;padding:17px 26px}
+  @media (min-width:860px){ main>.w{grid-template-columns:1fr 1fr;column-gap:72px;align-items:start} article{padding:28px 0} }
+  /* same nav as the homepage */
+  .nav{border:0} .nav .in{height:60px} .logo{font-size:18px;gap:8px;letter-spacing:-.025em} .mk{display:block;width:21px;height:21px;color:#12a065}
+  .back{font-size:15px;font-weight:500;opacity:.62;transition:opacity .25s ease} .back:hover{opacity:1;text-decoration:none}
+  @media (min-width:860px){ .nav .in{height:66px} }
+</style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFWV8LSHN0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-LFWV8LSHN0');
+    </script>
+    <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1417673079790559');
+      fbq('track', 'PageView');
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me"]');
+        if (a && window.fbq) {
+          fbq('track', 'Contact', { content_name: location.pathname });
+        }
+      }, true);
+    </script>
+    <!-- End Meta Pixel Code -->
+</head>
+<body>
+<nav class="nav" aria-label="Omzetto"><div class="in"><a class="logo" href="/"><svg class="mk" viewBox="0 0 72 72" aria-hidden="true"><g transform="translate(4,6)" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M 32 4 A 28 28 0 1 0 59.5 36"/><path d="M 47 10 L 63 4 L 60 21"/></g></svg>omzetto</a><a class="back" href="/">Terug naar home</a></div></nav>
+<main>
+  <header class="h"><div class="w"><h1>Wat klanten zeggen</h1><div class="score"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.600c0-1.600-.2-3.100-.4-4.600H24v9h12.900c-.6 3-2.200 5.500-4.800 7.200l7.700 6C44.400 38 47 31.900 47 24.600z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg><span>4,7 uit 7 reviews op Google</span></div></div></header>
+  <div class="w">
+    <article>
+      <div class="who"><h2>Raimil George</h2><p>R Flow Plumbing Solutions</p><div class="stars" role="img" aria-label="5 van 5 sterren">★★★★★</div></div>
+      <blockquote>“Ik ben zeer tevreden over de service. Snel en professioneel 💯.”</blockquote>
+    </article>
+    <article>
+      <div class="who"><h2>Sen Studios</h2><div class="stars" role="img" aria-label="5 van 5 sterren">★★★★★</div></div>
+      <blockquote>“Very good service. En wist heel goed in te spelen op de "wants and needs" van mijn onderneming”</blockquote>
+    </article>
+    <article>
+      <div class="who"><h2>Jenerino Homoet</h2><p>Quite Confidence</p><div class="stars" role="img" aria-label="4 van 5 sterren">★★★★<s>★</s></div></div>
+      <blockquote>“Top service, duidelijkheid en in 1 woord. Je krijg meer dan je betaald. Proberen waard.”</blockquote>
+    </article>
+    <article class="long">
+      <div class="who"><h2>Gesje</h2><p>OGPictures</p><div class="stars" role="img" aria-label="5 van 5 sterren">★★★★★</div></div>
+      <blockquote>“Ik ben super tevreden met de website die Growth Forge AI voor OGPictures heeft gemaakt. Het ontwerp ziet er modern, professioneel en strak uit. Alles werkt soepel en er is goed geluisterd naar mijn wensen. De communicatie was prettig en het eindresultaat heeft mijn verwachtingen overtroffen.”</blockquote>
+      <button class="read" type="button">Lees meer</button>
+    </article>
+    <article class="long">
+      <div class="who"><h2>Rachiano Karijodimedjo</h2><p>Rowandie Barbershop</p><div class="stars" role="img" aria-label="5 van 5 sterren">★★★★★</div></div>
+      <blockquote>“Heel goede website. Wat ik vooral mooi vind, is dat je eerst alle informatie kunt lezen en het werk kunt bekijken voordat je een afspraak maakt. Zo krijg je een goed beeld van de persoon en de diensten. Zeker een aanrader. Keep up the good work. 👌”</blockquote>
+      <button class="read" type="button">Lees meer</button>
+    </article>
+    <article class="long">
+      <div class="who"><h2>Dvon</h2><p>Reminisce Photography</p><div class="stars" role="img" aria-label="4 van 5 sterren">★★★★<s>★</s></div></div>
+      <blockquote>“Vanaf het eerste contact had ik een goed gevoel. Ik werd professioneel geholpen en serieus genomen. Er werd aandacht besteed aan mijn wensen en ik ben tevreden met het eindresultaat. Bedankt voor de fijne samenwerking en de uitstekende service. Ik kan dit bedrijf zeker aanbevelen.”</blockquote>
+      <button class="read" type="button">Lees meer</button>
+    </article>
+    <article class="long">
+      <div class="who"><h2>Shervin Jagroep</h2><p>SJ Photography</p><div class="stars" role="img" aria-label="5 van 5 sterren">★★★★★</div></div>
+      <blockquote>“Mijn ervaring met Growth Forge AI is vanaf het begin uitstekend geweest. Wat mij direct opviel, was de professionele aanpak en de heldere communicatie. Er werd goed geluisterd naar mijn wensen en actief meegedacht om een website te ontwikkelen die perfect aansluit bij mijn bedrijf. Het hele proces verliep soepel en iedere stap werd duidelijk uitgelegd. Het eindresultaat is een moderne, snelle en gebruiksvriendelijke website die niet alleen professioneel oogt, maar ook vertrouwen uitstraalt. Daarnaast stond het team altijd open voor feedback en werden aanpassingen snel en zorgvuldig doorgevoerd. Wat Growth Forge AI onderscheidt, is de combinatie van technische kennis, creativiteit en een klantgerichte aanpak. Je merkt dat kwaliteit voorop staat en dat ze pas tevreden zijn wanneer jij dat ook bent. Ik kan Growth Forge AI dan ook van harte aanbevelen aan iedereen die op zoek is naar een betrouwbare partner voor een professionele website of digitale oplossing. Een samenwerking waar je met vertrouwen aan kunt beginnen.”</blockquote>
+      <button class="read" type="button">Lees meer</button>
+    </article>
+  </div>
+</main>
+<section class="end"><div class="w"><h2>Klaar om te beginnen?</h2><a class="btn" href="/#aanmelden">Meld je aan</a></div></section>
+<script>
+document.querySelectorAll('.read').forEach(b=>b.addEventListener('click',()=>{ const o=b.parentElement.classList.toggle('open'); b.textContent=o?'Lees minder':'Lees meer' }));
+(function(){
+  if(!/(^|\.)(omzetto\.com|growthforgeai\.org)$/.test(location.hostname)) return;
+  let sid; try{ sid=sessionStorage.getItem('omz-sid'); if(!sid){ sid=Math.random().toString(36).slice(2,12)+Date.now().toString(36); sessionStorage.setItem('omz-sid',sid) } }catch(e){ sid='nosession' }
+  const hit=ev=>{ const b=JSON.stringify({sid,p:location.pathname+location.hash,ev}); try{ navigator.sendBeacon ? navigator.sendBeacon('/api/hit',new Blob([b],{type:'application/json'})) : fetch('/api/hit',{method:'POST',headers:{'content-type':'application/json'},body:b,keepalive:true}) }catch(e){} };
+  hit('view');
+  setInterval(()=>{ if(document.visibilityState==='visible') hit('ping') },30000);
+})();
+</script>
+</body>
+</html>

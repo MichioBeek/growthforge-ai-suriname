@@ -4,9 +4,8 @@ import { CONTACT_EMAIL, WHATSAPP_LINK, WHATSAPP_NUMBER } from '../constants.js'
 import Logo from './Logo.jsx'
 
 const NAV_LINKS = [
-  { label: 'Werkwijze', href: '/#werkwijze' },
   { label: 'Ons werk', href: '/#werk' },
-  { label: 'Reviews', href: '/#reviews' },
+  { label: 'Reviews', href: '/reviews' },
 ]
 
 const LEGAL_LINKS = [

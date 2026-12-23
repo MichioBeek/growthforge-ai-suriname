@@ -67,6 +67,8 @@ export const KORTING_ROUTE = '/korting'
 export const SIGNUP_API = '/api/signup'
 // Newsletter for visitors who are just looking (same lead bot, see netlify.toml).
 export const NEWSLETTER_API = '/api/newsletter'
+// Call booking on the homepage (Dec 2026): same lead bot, lands under "Gepland" in the HQ Werkplek.
+export const BELAFSPRAAK_API = '/api/belafspraak'
 export const KORTING_STORAGE_KEY = 'omzetto-korting'
 
 // Raw digits-only WhatsApp number (no +, no spaces) for wa.me links.

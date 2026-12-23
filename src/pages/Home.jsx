@@ -21,11 +21,12 @@ import { REVIEWS } from '../data/reviews.js'
 import { buildWhatsAppLink } from '../constants.js'
 import GoogleLogo from '../components/GoogleLogo.jsx'
 import useReveal from '../lib/useReveal.js'
+import Belafspraak from '../components/Belafspraak.jsx'
 
 // Omzetto homepage, "Tijd om uw zaak te upgraden" (Dec 2026). Continues the
 // Upgrade-funnel Meta ads (vault: Marketing/Plan - Meta ads Upgrade-funnel):
 // owners of running businesses with staff where everything still goes via
-// the owner. Entry offer = paid adviesgesprek (SRD 1000). Websites and the
+// the owner. Entry offer = a free adviesgesprek (the SRD 1000 was dropped 2026-12-17). Websites and the
 // booking bot stay for sale to anyone, as a quiet section near the end.
 // The $25 korting popup/band is intentionally NOT on this page; /korting
 // itself still works.
@@ -91,6 +92,7 @@ function Nav() {
             ['Werkwijze', '#werkwijze'],
             ['Ons werk', '#werk'],
             ['Reviews', '#reviews'],
+            ['Belafspraak', '#bellen'],
           ].map(([label, href]) => (
             <a
               key={href}
@@ -412,7 +414,7 @@ const STAPPEN = [
   {
     titel: 'Adviesgesprek',
     tekst: 'Wij komen bij u op de zaak en kijken een uur hoe alles loopt, van bestelling tot betaling.',
-    extra: 'Start u daarna met ons, dan gaat het adviesgesprek van de prijs af.',
+    extra: 'Dit gesprek is gratis.',
   },
   {
     titel: 'Plan op papier',
@@ -493,8 +495,8 @@ function Werkwijze() {
 }
 
 // Real client work only. Videos = the client clips from the Omzetto TikTok
-// (public/videos), screenshots = the live client sites, taken 2026-11-30
-// (public/work).
+// (public/videos), screenshots = the live client sites (public/work): SPF and
+// R Flow taken 2026-11-30, Hoezoo and Mel's Handwerk 2026-12-16.
 const VIDEOS = [
   { src: '/videos/spfcatering.mp4', naam: 'SPF Catering', wat: 'Bestellen via de website en via WhatsApp' },
   { src: '/videos/squadcuts.mp4', naam: 'Squad Cuts', wat: 'Afspraken maken via WhatsApp' },
@@ -510,11 +512,18 @@ const SITES = [
     host: 'akirastraat.com',
   },
   {
-    img: '/work/the-hood.webp',
-    naam: 'The Hood',
-    wat: 'Website voor de eventlocatie, met een eigen beheerpaneel voor de events.',
-    url: 'https://thehoodevents.com',
-    host: 'thehoodevents.com',
+    img: '/work/hoezoo.webp',
+    naam: 'Hoezoo',
+    wat: 'Webshop voor telefoonhoesjes, waar klanten hun hoesje kiezen en meteen bestellen.',
+    url: 'https://hoezoo.com',
+    host: 'hoezoo.com',
+  },
+  {
+    img: '/work/mels-handwerk.webp',
+    naam: "Mel's Handwerk",
+    wat: 'Webshop voor handgemaakte kleding, waar klanten hun maat kiezen en online betalen.',
+    url: 'https://melshandwerk.com',
+    host: 'melshandwerk.com',
   },
   {
     img: '/work/r-flow.webp',
@@ -525,8 +534,72 @@ const SITES = [
   },
 ]
 
+// Shown only after "Meer werk bekijken", so the section stays short.
+const MEER_SITES = [
+  {
+    img: '/work/ls-constructie.webp',
+    naam: 'LS Constructie',
+    wat: 'Website voor een las- en constructiebedrijf, waar klanten via WhatsApp een offerte vragen.',
+    url: 'https://lsconstructienv.com',
+    host: 'lsconstructienv.com',
+  },
+  {
+    img: '/work/quiet-confidence.webp',
+    naam: 'Quiet Confidence',
+    wat: 'Website voor een barbershop, waar klanten zelf online hun afspraak boeken.',
+    url: 'https://quiteconfidence.net',
+    host: 'quiteconfidence.net',
+  },
+  {
+    img: '/work/cassies-taxi.webp',
+    naam: "Cassie's Taxie",
+    wat: 'Website voor een taxibedrijf, waar klanten via WhatsApp of telefoon een rit regelen.',
+    url: 'https://cassiestaxi.com',
+    host: 'cassiestaxi.com',
+  },
+]
+
+function SiteCard({ s, i = 0, reveal = true }) {
+  return (
+    <figure className={`${reveal ? 'reveal ' : ''}min-w-0`} style={{ '--d': `${i * 0.08}s` }}>
+      <a
+        href={s.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group block overflow-hidden rounded-[1.25rem] border border-ice/10 bg-white shadow-[0_18px_40px_-28px_rgba(13,31,24,0.5)]"
+      >
+        <div className="border-b border-ice/10 bg-carbon px-4 py-2.5">
+          <span className="block truncate text-[12px] text-platinum">{s.host}</span>
+        </div>
+        <img
+          src={s.img}
+          alt={`Website van ${s.naam}`}
+          width={1440}
+          height={810}
+          loading="lazy"
+          className="block aspect-[16/9] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+        />
+      </a>
+      <figcaption className="mt-4">
+        <p className="font-sora text-[17px] font-semibold text-ice">{s.naam}</p>
+        <p className="mt-1 text-[15px] leading-relaxed text-platinum">{s.wat}</p>
+        <a
+          href={s.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-flex items-center gap-1 text-[14px] font-semibold text-ion hover:text-ice"
+        >
+          Bekijk de site
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+      </figcaption>
+    </figure>
+  )
+}
+
 function OnsWerk() {
   const ref = useReveal()
+  const [meer, setMeer] = useState(false)
 
   // Mobile: compact tiles without inline controls; tapping one plays it
   // fullscreen (webkitEnterFullscreen = iOS Safari). sm+: inline controls.
@@ -586,42 +659,25 @@ function OnsWerk() {
           ))}
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-6">
+        <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-x-6 md:gap-y-12">
           {SITES.map((s, i) => (
-            <figure key={s.url} className="reveal min-w-0" style={{ '--d': `${i * 0.08}s` }}>
-              <a
-                href={s.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block overflow-hidden rounded-[1.25rem] border border-ice/10 bg-white shadow-[0_18px_40px_-28px_rgba(13,31,24,0.5)]"
-              >
-                <div className="border-b border-ice/10 bg-carbon px-4 py-2.5">
-                  <span className="block truncate text-[12px] text-platinum">{s.host}</span>
-                </div>
-                <img
-                  src={s.img}
-                  alt={`Website van ${s.naam}`}
-                  width={1440}
-                  height={810}
-                  loading="lazy"
-                  className="block aspect-[16/9] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-                />
-              </a>
-              <figcaption className="mt-4">
-                <p className="font-sora text-[17px] font-semibold text-ice">{s.naam}</p>
-                <p className="mt-1 text-[15px] leading-relaxed text-platinum">{s.wat}</p>
-                <a
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1 text-[14px] font-semibold text-ion hover:text-ice"
-                >
-                  Bekijk de site
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </figcaption>
-            </figure>
+            <SiteCard key={s.url} s={s} i={i} />
           ))}
+          {meer && MEER_SITES.map((s) => <SiteCard key={s.url} s={s} reveal={false} />)}
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setMeer((v) => !v)}
+            aria-expanded={meer}
+            className="group inline-flex items-center gap-3 rounded-full bg-ion px-7 py-4 font-sora text-[17px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(12,111,78,0.8)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
+          >
+            {meer ? 'Minder tonen' : `Bekijk nog ${MEER_SITES.length} websites`}
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-white/20">
+              <ArrowDown className={`h-4 w-4 transition-transform ${meer ? 'rotate-180' : 'group-hover:translate-y-0.5'}`} aria-hidden="true" />
+            </span>
+          </button>
         </div>
       </div>
     </section>
@@ -674,6 +730,29 @@ function LosseProducten() {
   )
 }
 
+// Call booking: the visitor picks the moment, Omzetto calls. Calendly-style card (2026-12-17).
+function Bellen() {
+  const ref = useReveal()
+  return (
+    <section id="bellen" ref={ref} className="scroll-mt-6 px-5 pb-20 sm:px-6 md:pb-28">
+      <div className="mx-auto max-w-5xl">
+        <div className="reveal max-w-2xl">
+          <h2 className="font-sora text-[32px] font-bold leading-[1.08] tracking-[-0.035em] text-ice md:text-[44px]">
+            Liever even bellen?
+          </h2>
+          <p className="mt-5 text-[17px] leading-relaxed text-platinum">
+            Kies zelf een dag en een tijd. Wij bellen u op dat moment en bespreken samen wat er in uw zaak beter kan.
+            Het gesprek is gratis, maandag tot en met zaterdag van 9 tot 5 uur.
+          </p>
+        </div>
+        <div className="reveal mt-10 min-w-0" style={{ '--d': '0.08s' }}>
+          <Belafspraak />
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function SlotCTA() {
   const ref = useReveal()
   return (
@@ -689,6 +768,9 @@ function SlotCTA() {
         <div className="mt-9 flex justify-center">
           <WaButton tone="mint">Stuur ons een WhatsApp</WaButton>
         </div>
+        <a href="#bellen" className="mt-5 inline-block text-[15px] font-semibold text-plasma underline underline-offset-4">
+          Of kies zelf een tijd voor een belafspraak
+        </a>
       </div>
     </section>
   )
@@ -707,6 +789,7 @@ export default function Home() {
       <OnsWerk />
       <Reviews />
       <LosseProducten />
+      <Bellen />
       <SlotCTA />
       <Footer />
     </div>

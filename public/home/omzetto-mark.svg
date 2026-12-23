@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+  <!-- Omzetto mark: ring opening into an upward arrow (omzet die stijgt) -->
+  <g transform="translate(4,6)">
+    <path d="M 32 4 A 28 28 0 1 0 59.5 36" fill="none" stroke="#35d99a" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 47 10 L 63 4 L 60 21" fill="none" stroke="#35d99a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

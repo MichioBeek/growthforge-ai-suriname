@@ -29,6 +29,20 @@
   status = 200
   force = true
 
+# Call booking on the homepage (2026-12-16): days, times and bookings live on the lead bot.
+# Nieuwjaarsactie landing page /10 (2026-12-19): counter + sign-ups live on the lead bot.
+[[redirects]]
+  from = "/api/actie10"
+  to = "https://growthforge-lead-bot.netlify.app/api/actie10"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/belafspraak"
+  to = "https://growthforge-lead-bot.netlify.app/api/belafspraak"
+  status = 200
+  force = true
+
 # Newsletter sign-ups from /korting ("ik kijk gewoon rond"), same lead bot.
 [[redirects]]
   from = "/api/afmelden"
@@ -49,7 +63,19 @@
   status = 200
   force = true
 
+# The campaign link /10 is the homepage now.
+[[redirects]]
+  from = "/10"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/reviews"
+  to = "/reviews.html"
+  status = 200
+
+# "/" is served by index.html itself; every other page is a React page in app.html.
 [[redirects]]
   from = "/*"
-  to = "/index.html"
+  to = "/app.html"
   status = 200

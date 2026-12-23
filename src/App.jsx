@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Home from './pages/Home.jsx'
 import Voorwaarden from './pages/Voorwaarden.jsx'
 import Privacy from './pages/Privacy.jsx'
 import Pakket from './pages/Pakket.jsx'
@@ -26,12 +25,18 @@ function usePageViewTracking() {
   }, [location])
 }
 
+// The homepage is the plain index.html, not a React page: do a real page load.
+function GoHome() {
+  useEffect(() => { window.location.reload() }, []) // the URL is already '/', so this loads index.html
+  return null
+}
+
 function App() {
   usePageViewTracking()
 
   return (
     <Routes>
-      <Route path={HOME_ROUTE} element={<Home />} />
+      <Route path={HOME_ROUTE} element={<GoHome />} />
       <Route path={PAKKET_ROUTE} element={<Pakket />} />
       <Route path={START_ROUTE} element={<Start />} />
       {KORTING_LIVE && <Route path={KORTING_ROUTE} element={<Korting />} />}
