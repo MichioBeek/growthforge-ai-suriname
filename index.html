@@ -476,7 +476,7 @@
     <h1><span class="ln">Klaar om<span class="dk"> je</span></span><span class="ln"><span class="mb">je </span>zaak te</span><span class="ln hl">automatiseren?</span></h1>
     <p class="sub">Wij bouwen een systeem dat het werk voor je doet. <span class="open-only">Normaal <span style="white-space:nowrap"><span class="was">$800 tot $1.000</span>.</span> Voor 10 zaken in Suriname: <strong>50% korting</strong>.</span><span class="closed-only">Voor bestellingen, afspraken, personeel en betalingen.</span></p>
 
-    <div class="claim open-only" id="claim">
+    <div class="claim" id="claim">
       <form id="s1" class="step" novalidate>
         <label for="tel" class="sr">Je WhatsApp-nummer</label>
         <input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -485,7 +485,7 @@
           <button class="btn" type="submit">Meld je aan</button>
         </div>
         <p class="err" id="telerr">Vul je nummer in, 7 cijfers.</p>
-        <p class="note">Met je nummer zetten we je plek vast en plannen we je gratis gesprek. Geen reclame.</p>
+        <p class="note"><span class="open-only">Laat je nummer achter, dan bellen we je. Je plek staat vast na de eerste betaling.</span><span class="closed-only">De actie is voorbij. Laat je nummer achter, dan bellen we je om te kijken wat we voor je zaak kunnen doen.</span> Geen reclame.</p>
       </form>
 
       <div id="s2" class="step hidden">
@@ -495,18 +495,14 @@
         <label class="lbl" for="bname">Naam van je zaak</label>
         <input class="field" id="bname" autocomplete="organization" placeholder="Bijvoorbeeld Rachel's Bakery">
         <p class="err" id="s2err">Vul je naam en de naam van je zaak in.</p>
-        <button class="btn" type="button" id="s2go">Zet mijn plek vast</button>
+        <button class="btn" type="button" id="s2go">Meld me aan</button>
       </div>
 
       <div id="s3" class="step hidden done thanks">
         <div class="tick" aria-hidden="true"></div>
         <h3>Bedankt<span id="tyname"></span>!</h3>
-        <p class="lead">Je plek staat vast. We bellen je zo snel mogelijk, meestal al binnen een dag.</p>
+        <p class="lead">Je aanmelding is binnen. We bellen je zo snel mogelijk, meestal al binnen een dag.</p>
       </div>
-    </div>
-
-    <div class="closed-only claim">
-      <a class="btn" href="https://wa.me/5977422735?text=Hoi%2C%20ik%20heb%20een%20zaak%20met%20personeel%20en%20wil%20mijn%20zaak%20upgraden." target="_blank" rel="noopener">Stuur ons een WhatsApp</a>
     </div>
 
     <div class="hstats duo" role="group" aria-label="Omzetto in cijfers">
@@ -588,8 +584,7 @@
 <section class="final">
   <div class="wrap">
     <h2 class="big-h reveal">Klaar om te beginnen?</h2>
-    <a class="btn open-only" href="#top">Meld je aan</a>
-    <a class="btn closed-only" href="https://wa.me/5977422735?text=Hoi%2C%20ik%20heb%20een%20zaak%20met%20personeel%20en%20wil%20mijn%20zaak%20upgraden." target="_blank" rel="noopener">Stuur ons een WhatsApp</a>
+    <a class="btn" href="#top">Meld je aan</a>
   </div>
 </section>
 
@@ -597,7 +592,7 @@
   <div class="wrap">
     <a class="logo" href="#top" data-home><img src="/home/omzetto-mark.svg" alt="">omzetto</a>
     <nav class="links"><a href="https://wa.me/5977422735?text=Hoi%2C%20ik%20heb%20een%20zaak%20met%20personeel%20en%20wil%20mijn%20zaak%20upgraden." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:hello@growthforgeai.org">E-mail</a><a href="/privacy">Privacy</a><a href="/voorwaarden">Voorwaarden</a></nav>
-    <p class="fine">De prijs van je systeem hoor je in het gesprek, voordat je iets betaalt. <span class="open-only">De 50% korting geldt voor de eerste 10 zaken die een plek pakken, zolang de actie loopt. </span>Omzetto, Paramaribo.</p>
+    <p class="fine">De prijs van je systeem hoor je in het gesprek, voordat je iets betaalt. <span class="open-only">De 50% korting geldt voor de eerste 10 zaken die de eerste helft betalen, zolang de actie loopt. </span>Omzetto, Paramaribo.</p>
   </div>
 </footer>
 
@@ -635,7 +630,7 @@ const api = {
       if(!j) return {ok:false, error:'net'};
       if(j.left!=null) serverLeft=j.left;
       if(!j.ok) return j;
-    } else { s.taken=(s.taken||0)+1 }
+    }
     s.me.name=name; s.me.business=business; s.me.type=business; store.set(s);
     return {ok:true}
   },
@@ -646,7 +641,7 @@ const params = new URLSearchParams(location.search);
 if(!PROD && !params.get('demo')) store.set({});
 if(!PROD && params.get('demo')){ const s=store.get(); s.taken=Math.min(TOTAL, TOTAL-Number(params.get('demo'))); store.set(s) }
 
-/* ---------- counter ---------- */
+/* ---------- counter: drops when a spot is SOLD (first half paid), not per sign-up. Sold out or past the end = the form stays open as a waiting list ---------- */
 function paint(){
   const left = api.left(), closed = left===0 || Date.now()>DEADLINE;
   document.body.classList.toggle('closed', closed);
@@ -702,7 +697,6 @@ document.getElementById('s2go').addEventListener('click', async ()=>{
   const res = await api.complete(pn, bn);
   btn.disabled=false;
   if(!res.ok){
-    if(res.error==='vol'){ serverLeft=0; paint(); return }
     err.innerHTML='Er ging iets mis. Probeer het nog een keer, of <a href="https://wa.me/5977422735?text=Hoi%2C%20ik%20heb%20een%20zaak%20met%20personeel%20en%20wil%20mijn%20zaak%20upgraden.">stuur ons een WhatsApp</a>.'; err.style.display='block'; return
   }
   paint();
