@@ -453,8 +453,9 @@
 
 <div class="top">
   <div class="bar open-only">
-    <span>Nog <b data-left>10</b> <span class="wide">van de 10 </span>plekken · <span class="wide">stopt over </span><b id="timer">7d 00u 00m 00s</b></span>
+    <span><span id="barSpots">Nog <b>5</b> plekken, <b>3</b> met <b>50%</b><span class="wide"> korting</span></span> · <span class="wide">stopt over </span><b id="timer">7d 00u 00m 00s</b></span>
   </div>
+  <div class="bar closed-only"><span data-closedbar>De 5 plekken zijn weg. Zet je op de wachtlijst.</span></div>
   <nav class="nav" aria-label="Omzetto">
     <div class="in">
       <a class="logo" href="#top" data-home><svg class="mk" viewBox="0 0 72 72" aria-hidden="true"><g transform="translate(4,6)" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M 32 4 A 28 28 0 1 0 59.5 36"/><path d="M 47 10 L 63 4 L 60 21"/></g></svg>omzetto</a>
@@ -474,7 +475,7 @@
 <header class="hero" id="top">
   <div class="hwrap">
     <h1><span class="ln">Klaar om<span class="dk"> je</span></span><span class="ln"><span class="mb">je </span>zaak te</span><span class="ln hl">automatiseren?</span></h1>
-    <p class="sub">Wij bouwen een systeem dat het werk voor je doet. <span class="open-only">Normaal <span style="white-space:nowrap"><span class="was">$800 tot $1.000</span>.</span> Voor 10 zaken in Suriname: <strong>50% korting</strong>.</span><span class="closed-only">Voor bestellingen, afspraken, personeel en betalingen.</span></p>
+    <p class="sub">Wij bouwen een systeem dat het werk voor je doet. <span class="open-only">Normaal <span style="white-space:nowrap"><span class="was">$800 tot $1.000</span>.</span> <span id="subOffer">Er zijn 5 plekken: de eerste 3 zaken krijgen <strong>50% korting</strong>, de 2 daarna <strong>25%</strong>.</span></span><span class="closed-only">Voor bestellingen, afspraken, personeel en betalingen.</span></p>
 
     <div class="claim" id="claim">
       <form id="s1" class="step" novalidate>
@@ -482,10 +483,10 @@
         <input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="combo">
           <div class="phone"><span>+597</span><input id="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="WhatsApp-nummer" maxlength="9"></div>
-          <button class="btn" type="submit">Meld je aan</button>
+          <button class="btn" type="submit" data-cta>Meld je aan</button>
         </div>
         <p class="err" id="telerr">Vul je nummer in, 7 cijfers.</p>
-        <p class="note"><span class="open-only">Laat je nummer achter, dan bellen we je. Je plek staat vast na de eerste betaling.</span><span class="closed-only">De actie is voorbij. Laat je nummer achter, dan bellen we je om te kijken wat we voor je zaak kunnen doen.</span> Geen reclame.</p>
+        <p class="note"><span class="open-only">Laat je nummer achter, dan bellen we je. Je plek staat vast na de eerste betaling.</span><span class="closed-only"><span data-closedwhy>De 5 plekken zijn weg.</span> Laat je nummer achter, dan kom je op de wachtlijst. We bellen je zodra er weer plek is.</span> Geen reclame.</p>
       </form>
 
       <div id="s2" class="step hidden">
@@ -501,7 +502,7 @@
       <div id="s3" class="step hidden done thanks">
         <div class="tick" aria-hidden="true"></div>
         <h3>Bedankt<span id="tyname"></span>!</h3>
-        <p class="lead">Je aanmelding is binnen. We bellen je zo snel mogelijk, meestal al binnen een dag.</p>
+        <p class="lead" id="tytext">Je aanmelding is binnen. We bellen je zo snel mogelijk, meestal al binnen een dag.</p>
       </div>
     </div>
 
@@ -571,12 +572,12 @@
 <section class="founder" id="oprichter">
   <div class="wrap">
     <h2 class="big-h"><span>Over de </span><span>oprichter</span></h2>
-    <img class="me" src="/home/michio-cut.webp" alt="Michio, oprichter van Omzetto" width="803" height="905" loading="lazy">
+    <img class="me" src="/home/michio-kerst.webp" alt="Michio, oprichter van Omzetto, met een kerstmuts" width="855" height="1104" loading="lazy">
     <div class="bio">
       <p>Ik ben Michio, de oprichter van Omzetto. Ik wilde altijd al iets voor mezelf beginnen.</p>
       <p>Toen ik met ondernemers hier ging praten, zag ik dat bijna iedereen nog veel met de hand doet. Een kapper die tussen het knippen door zijn WhatsApp moet beantwoorden. Een cateraar die bestellingen in een schriftje bijhoudt.</p>
       <p>Een systeem kan dat werk voor je overnemen. Ik wil dat meer zaken in Suriname dat gaan zien, want zo bespaar je tijd en geld en kan je zaak verder groeien.</p>
-      <p>Ik vind dit werk echt mooi en ben er elke dag mee bezig. Nu werken 16 zaken met een systeem van ons. In januari wil ik er 10 bij hebben.</p>
+      <p>Ik vind dit werk echt mooi en ben er elke dag mee bezig. Nu werken 16 zaken met een systeem van ons. In januari neem ik er 5 bij, zodat elke zaak genoeg aandacht krijgt.</p>
     </div>
   </div>
 </section>
@@ -584,7 +585,7 @@
 <section class="final">
   <div class="wrap">
     <h2 class="big-h reveal">Klaar om te beginnen?</h2>
-    <a class="btn" href="#top">Meld je aan</a>
+    <a class="btn" href="#top" data-cta>Meld je aan</a>
   </div>
 </section>
 
@@ -592,7 +593,7 @@
   <div class="wrap">
     <a class="logo" href="#top" data-home><img src="/home/omzetto-mark.svg" alt="">omzetto</a>
     <nav class="links"><a href="https://wa.me/5977422735?text=Hoi%2C%20ik%20heb%20een%20zaak%20met%20personeel%20en%20wil%20mijn%20zaak%20upgraden." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:hello@growthforgeai.org">E-mail</a><a href="/privacy">Privacy</a><a href="/voorwaarden">Voorwaarden</a></nav>
-    <p class="fine">De prijs van je systeem hoor je in het gesprek, voordat je iets betaalt. <span class="open-only">De 50% korting geldt voor de eerste 10 zaken die de eerste helft betalen, zolang de actie loopt. </span>Omzetto, Paramaribo.</p>
+    <p class="fine">De prijs van je systeem hoor je in het gesprek, voordat je iets betaalt. <span class="open-only">De eerste 3 zaken die de eerste helft betalen krijgen 50% korting, de 2 daarna 25%, zolang de actie loopt. </span>Omzetto, Paramaribo.</p>
   </div>
 </footer>
 
@@ -600,14 +601,14 @@
 
 <script>
 /* ---------- backend: /api/actie10 on omzetto.com (lead-bot function), local fallback for the preview ---------- */
-const TOTAL = 10;
+const TOTAL = 5, HALF = 3;   // first 3 that pay the first half get 50% off, the next 2 get 25% (Michio 2026-12-24). Same numbers as actie10.mjs
 // ONE fixed end moment for everyone (never per visitor). Must match ACTIE10_DEADLINE on the server.
 // Stopt maandag 11 jan 2027 23:59 Paramaribo (UTC-3).
 // The server's deadline wins as soon as it answers. ?end= and ?demo= only work outside the real domain.
 const PROD = /(^|\.)(omzetto\.com|growthforgeai\.org)$/.test(location.hostname);
 let DEADLINE = new Date((!PROD && new URLSearchParams(location.search).get('end')) || '2027-01-12T02:59:59Z');
 const API = '/api/actie10';
-let LIVE = false, serverLeft = null;
+let LIVE = false, serverLeft = null, serverHalf = null;
 const store = {
   get(){ try{ return JSON.parse(localStorage.getItem('nj10')||'{}') }catch(e){ return {} } },
   set(v){ try{ localStorage.setItem('nj10', JSON.stringify(v)) }catch(e){} }
@@ -629,6 +630,8 @@ const api = {
       const j = await post({phone:s.me.phone, name, business, ref:s.me.ref||'', page:location.href});
       if(!j) return {ok:false, error:'net'};
       if(j.left!=null) serverLeft=j.left;
+      if(j.halfLeft!=null) serverHalf=j.halfLeft;
+      s.me.wait=!!j.wait;
       if(!j.ok) return j;
     }
     s.me.name=name; s.me.business=business; s.me.type=business; store.set(s);
@@ -643,7 +646,19 @@ if(!PROD && params.get('demo')){ const s=store.get(); s.taken=Math.min(TOTAL, TO
 
 /* ---------- counter: drops when a spot is SOLD (first half paid), not per sign-up. Sold out or past the end = the form stays open as a waiting list ---------- */
 function paint(){
-  const left = api.left(), closed = left===0 || Date.now()>DEADLINE;
+  const left = Math.min(TOTAL, api.left()), over = Date.now()>DEADLINE, closed = left===0 || over;
+  const half = Math.min(left, LIVE && serverHalf!=null ? serverHalf : Math.max(0, left-(TOTAL-HALF)));   // spots left at 50%
+  const pl = n => n===1 ? 'plek' : 'plekken';
+  document.getElementById('barSpots').innerHTML = half
+    ? `Nog <b>${left}</b> ${pl(left)}, <b>${half}</b> met <b>50%</b><span class="wide"> korting</span>`
+    : `Nog <b>${left}</b> ${pl(left)} met <b>25%</b><span class="wide"> korting</span>`;
+  document.getElementById('subOffer').innerHTML = left===TOTAL
+    ? 'Er zijn 5 plekken: de eerste 3 zaken krijgen <strong>50% korting</strong>, de 2 daarna <strong>25%</strong>.'
+    : half ? `Nog ${half} ${pl(half)} met <strong>50% korting</strong>${left>half ? `, daarna ${left-half} met <strong>25%</strong>` : ''}.`
+    : `De plekken met 50% zijn weg. Nog ${left} ${pl(left)} met <strong>25% korting</strong>.`;
+  document.querySelectorAll('[data-closedwhy]').forEach(e=>e.textContent = over ? 'De actie is voorbij.' : 'De 5 plekken zijn weg.');
+  document.querySelectorAll('[data-closedbar]').forEach(e=>e.textContent = (over ? 'De actie is voorbij.' : 'De 5 plekken zijn weg.')+' Zet je op de wachtlijst.');
+  document.querySelectorAll('[data-cta]').forEach(e=>e.textContent = closed ? 'Zet me op de wachtlijst' : 'Meld je aan');
   document.body.classList.toggle('closed', closed);
   document.querySelectorAll('[data-left]').forEach(e=>e.textContent=left);
   document.querySelectorAll('[data-spots]').forEach(box=>{
@@ -651,7 +666,7 @@ function paint(){
   });
 }
 paint();
-fetch(API).then(r=>r.ok?r.json():null).then(j=>{ if(j && j.ok && typeof j.left==='number'){ LIVE=true; serverLeft=j.left; if(j.deadline && (PROD || !params.get('end'))) DEADLINE=new Date(j.deadline); tick() ; paint() } }).catch(()=>{});
+fetch(API).then(r=>r.ok?r.json():null).then(j=>{ if(j && j.ok && typeof j.left==='number'){ LIVE=true; serverLeft=j.left; serverHalf=j.halfLeft??null; if(j.deadline && (PROD || !params.get('end'))) DEADLINE=new Date(j.deadline); tick() ; paint() } }).catch(()=>{});
 
 /* ---------- timer + end date ---------- */
 const DAYS=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'], MONS=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
@@ -702,13 +717,14 @@ document.getElementById('s2go').addEventListener('click', async ()=>{
   paint();
   if(window.fbq) fbq('track','Lead',{content_name:'actie-10'});
   if(window.gtag) gtag('event','actie10_signup');
-  document.getElementById('tyname').textContent=pn?', '+pn.split(' ')[0]:''; show('s3');
+  document.getElementById('tyname').textContent=pn?', '+pn.split(' ')[0]:''; thanks(); show('s3');
 });
 
 
 /* ---------- restore where this visitor was ---------- */
+function thanks(){ const m=api.me(); if(m && m.wait) document.getElementById('tytext').textContent='Je staat op de wachtlijst. We bellen je zodra er weer plek is.' }
 const me = api.me();
-if(me && me.type) show('s3'); else if(me) show('s2');
+if(me && me.type){ thanks(); show('s3') } else if(me) show('s2');
 
 /* ---------- button-first opt-in (mobile) ---------- */
 const claimBox=document.getElementById('claim'), tel=document.getElementById('tel');
