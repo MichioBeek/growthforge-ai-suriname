@@ -271,6 +271,7 @@
   @media (min-width:560px){ .wide{display:inline} }
   @media (max-height:600px){ .note{display:none} }
   /* ---------- pick your own call moment ---------- */
+  .pick .stepno{text-align:center;font-size:14px;font-weight:700;color:#08663f;margin-bottom:4px}
   .pick h3{outline:0;text-align:center;font-size:clamp(23px,3vw,28px)}
   .step.pick p.lead{text-align:center;text-wrap:balance}
   .calbox{border:1.5px solid #dedede;border-radius:18px;background:#fff;overflow:hidden}
@@ -535,8 +536,9 @@
 
       <!-- Michio 2027-01-01: they pick their own call moment. Times come from /api/belafspraak (lead bot), no times = the old thank-you -->
       <div id="s4" class="step hidden pick">
+        <p class="stepno">Nog 1 stap</p>
         <h3 id="pickh" tabindex="-1">Wanneer kunnen we je bellen?</h3>
-        <p class="lead">Kies een dag en een tijd die jou uitkomt. Het gesprek is gratis en duurt ongeveer een half uur.</p>
+        <p class="lead">Kies een dag en een tijd, dan is je aanmelding klaar. Het gesprek is gratis en duurt ongeveer een half uur.</p>
         <div class="calbox">
           <div class="cal">
             <div class="calhead"><button type="button" id="calprev" aria-label="Vorige maand">&#8249;</button><p id="calmonth" aria-live="polite"></p><button type="button" id="calnext" aria-label="Volgende maand">&#8250;</button></div>
@@ -687,7 +689,7 @@ const api = {
       s.me.wait=!!j.wait;
       if(!j.ok) return j;
     }
-    s.me.name=name; store.set(s);
+    s.me.name=name; s.me.at=Date.now(); store.set(s);
     return {ok:true}
   },
   me(){ return store.get().me }
@@ -854,7 +856,9 @@ function thanks(){
 }
 const me = api.me();
 const callDone = me && me.call && Date.parse(`${me.call.date}T${me.call.time}:00-03:00`) < Date.now();
-if(me && (me.name || me.type)){ if(callDone) delete me.call; thanks(); show('s3') } else if(me) show('s2');
+const noTime = me && me.name && !me.wait && !me.call && (!me.at || Date.now()-me.at < 7*864e5);   // a week, like the call list
+if(noTime){ show(''); document.getElementById('tyname').textContent=', '+me.name.split(' ')[0]; askTime() }   // signed up without a call time: the calendar again, never straight to "Bedankt" (Michio 2027-01-01)
+else if(me && (me.name || me.type)){ if(callDone) delete me.call; thanks(); show('s3') } else if(me) show('s2');
 
 /* ---------- button-first opt-in (mobile) ---------- */
 const claimBox=document.getElementById('claim'), tel=document.getElementById('tel');
