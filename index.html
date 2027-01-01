@@ -777,9 +777,14 @@ document.getElementById('s2go').addEventListener('click', async ()=>{
 /* ---------- pick your own call moment ---------- */
 const CALLS = '/api/belafspraak', $ = id => document.getElementById(id);
 let callDays = [], pickDay = null, pickTime = '', calYm = '';
+// Two tries. AbortController and not AbortSignal.timeout: older phones do not have that one and skipped the calendar (2027-01-01)
 async function loadDays(){
-  try{ const r = await fetch(CALLS,{signal:AbortSignal.timeout(8000)}); const j = await r.json(); callDays = (j.ok && j.days) || [] }
-  catch(e){ callDays = [] }
+  callDays = [];
+  for(let n=0; n<2 && !callDays.length; n++){
+    const stop = new AbortController(), t = setTimeout(()=>stop.abort(), 8000);
+    try{ const r = await fetch(CALLS,{signal:stop.signal}), j = await r.json(); callDays = (j.ok && j.days) || [] } catch(e){}
+    clearTimeout(t);
+  }
   return callDays.length>0
 }
 // Waiting list: no call moment yet, they get a call when there is room. No times or no connection: the normal thank-you.
@@ -802,13 +807,13 @@ function paintDays(){
       c.addEventListener('click',()=>{ pickDay=d; pickTime=''; $('s4err').style.display='none'; $('days').querySelectorAll('button').forEach(x=>{ x.classList.toggle('on',x===c); x.setAttribute('aria-pressed',x===c) }); paintTimes(); if(mobile.matches) $('s4go').scrollIntoView({block:'end',behavior:'smooth'}) }) }
     cells.push(c);
   }
-  $('days').replaceChildren(...cells); paintTimes();
+  $('days').textContent=''; $('days').append(...cells); paintTimes();
 }
 for(const [id,step] of [['calprev',-1],['calnext',1]]) $(id).addEventListener('click',()=>{ const [y,m]=calYm.split('-').map(Number); calYm=new Date(Date.UTC(y,m-1+step,1)).toISOString().slice(0,7); paintDays() });
 // after a step change the new step starts right under the menu bar
 function toView(id){ const top=$(id).getBoundingClientRect().top, bar=document.querySelector('.top').offsetHeight; if(top<bar || top>innerHeight*.45) scrollBy({top:top-bar-18,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}) }
 function paintTimes(){
-  const box=$('times'); box.replaceChildren();
+  const box=$('times'); box.textContent='';
   const top=document.createElement('p'); top.className=pickDay?'dayname':'hint'; top.textContent=pickDay?pickDay.label:'Kies eerst een dag.'; box.append(top);
   if(!pickDay){ paintGo(); return }
   for(const [name,list] of [['Ochtend',pickDay.slots.filter(s=>s.time<'12:00')],['Middag',pickDay.slots.filter(s=>s.time>='12:00')]]){
@@ -844,7 +849,8 @@ $('again').addEventListener('click', askTime);
 function thanks(){
   const m=api.me(), el=document.getElementById('tytext'), again=document.getElementById('again'); again.classList.add('hidden');
   if(m && m.wait) el.textContent='Je staat op de wachtlijst. We bellen je zodra er weer plek is.';
-  else if(m && m.call){ const ph=m.phone.replace(/^\+597(\d{3})(\d{4})$/,'+597\u00a0$1\u2011$2'); el.textContent=`We bellen je ${m.call.label} om ${m.call.time} uur op ${ph}.`; again.classList.remove('hidden') }
+  else if(m && m.call){ const ph=m.phone.replace(/^\+597(\d{3})(\d{4})$/,'+597\u00a0$1\u2011$2'); el.textContent=`We bellen je ${m.call.label} om ${m.call.time} uur op ${ph}.`; again.textContent='Andere tijd kiezen'; again.classList.remove('hidden') }
+  else if(m && m.name){ again.textContent='Kies zelf wanneer we je bellen'; again.classList.remove('hidden') }   // no time yet: they can still pick one, also when they come back later
 }
 const me = api.me();
 const callDone = me && me.call && Date.parse(`${me.call.date}T${me.call.time}:00-03:00`) < Date.now();
