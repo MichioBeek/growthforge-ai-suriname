@@ -271,7 +271,7 @@
   @media (min-width:560px){ .wide{display:inline} }
   @media (max-height:600px){ .note{display:none} }
   /* ---------- pick your own call moment ---------- */
-  .pick .stepno{text-align:center;font-size:14px;font-weight:700;color:#08663f;margin-bottom:4px}
+  .pick h3{margin-bottom:14px}
   .pick h3{outline:0;text-align:center;font-size:clamp(23px,3vw,28px)}
   .step.pick p.lead{text-align:center;text-wrap:balance}
   .calbox{border:1.5px solid #dedede;border-radius:18px;background:#fff;overflow:hidden}
@@ -536,9 +536,7 @@
 
       <!-- Michio 2027-01-01: they pick their own call moment. Times come from /api/belafspraak (lead bot), no times = the old thank-you -->
       <div id="s4" class="step hidden pick">
-        <p class="stepno">Nog 1 stap</p>
         <h3 id="pickh" tabindex="-1">Wanneer kunnen we je bellen?</h3>
-        <p class="lead">Kies een dag en een tijd, dan is je aanmelding klaar. Het gesprek is gratis en duurt ongeveer een half uur.</p>
         <div class="calbox">
           <div class="cal">
             <div class="calhead"><button type="button" id="calprev" aria-label="Vorige maand">&#8249;</button><p id="calmonth" aria-live="polite"></p><button type="button" id="calnext" aria-label="Volgende maand">&#8250;</button></div>
@@ -549,6 +547,7 @@
         </div>
         <p class="err" id="s4err" role="alert"></p>
         <button class="btn" type="button" id="s4go" disabled>Kies een tijd</button>
+        <button type="button" class="again" id="back">Terug</button>
       </div>
 
       <div id="s3" class="step hidden done thanks">
@@ -845,6 +844,11 @@ $('s4go').addEventListener('click', async ()=>{
   thanks(); show('s3'); toView('s3');
 });
 $('again').addEventListener('click', askTime);
+$('back').addEventListener('click', ()=>{
+  const s=store.get();
+  if(s.me && s.me.call){ thanks(); show('s3'); toView('s3'); return }
+  delete s.me; store.set(s); $('tel').value=''; $('pname').value=''; show('s1'); openClaim(); scrollTo({top:0});
+});
 
 
 /* ---------- restore where this visitor was ---------- */
