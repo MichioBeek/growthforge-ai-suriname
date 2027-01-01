@@ -270,6 +270,42 @@
   .wide{display:none}
   @media (min-width:560px){ .wide{display:inline} }
   @media (max-height:600px){ .note{display:none} }
+  /* ---------- pick your own call moment ---------- */
+  .pick h3{outline:0;text-align:center;font-size:clamp(23px,3vw,28px)}
+  .step.pick p.lead{text-align:center;text-wrap:balance}
+  .calbox{border:1.5px solid #dedede;border-radius:18px;background:#fff;overflow:hidden}
+  .cal{padding:14px 14px 16px}
+  .calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .calhead p{font-size:17px;font-weight:700}
+  .calhead p::first-letter{text-transform:uppercase}
+  .calhead button{width:44px;height:44px;border-radius:50%;font-size:28px;line-height:1;color:var(--ink)}
+  .calhead button:hover:not(:disabled){background:#f0f0f0}
+  .calhead button:disabled{color:#cfcfcf;cursor:default}
+  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;row-gap:2px}
+  .calgrid.wk{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+  #days>*{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;font-size:16px;font-variant-numeric:tabular-nums}
+  #days span{color:#a8a8a8}
+  #days button{background:#dff7ec;color:#08663f;font-weight:700;transition:background-color .15s,color .15s}
+  #days button:hover{background:#bdeed8}
+  #days button.on{background:var(--ink);color:#fff}
+  #times{border-top:1.5px solid #ececec;padding:14px}
+  #times .hint{color:var(--muted);font-size:15px;text-align:center;padding:6px 0}
+  #times .dayname{font-size:16px;font-weight:700}
+  #times .dayname::first-letter{text-transform:uppercase}
+  .pick .day{color:var(--muted);font-weight:600;margin:12px 0 6px}
+  .pick .slots{grid-template-columns:repeat(4,1fr);gap:7px}
+  .pick .slots button{background:#fff;color:var(--ink);border:1.5px solid #cfcfcf;border-radius:10px;padding:0;min-height:44px;font-size:16px}
+  .pick .slots button:hover{border-color:var(--ink)}
+  .pick .slots button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .pick button:focus-visible,.again:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .pick .btn{margin-top:16px}
+  .pick .btn:disabled{background:#e6e6e6;color:#6b6b6b;cursor:default;transform:none}
+  .pick .btn:disabled::before{display:none}
+  .again{display:block;margin:16px auto 0;padding:10px;font-size:15px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:639px){ .pick h3{font-size:clamp(18px,5.5vw,23px)} .pick .btn{font-size:15px;padding-left:12px;padding-right:12px;letter-spacing:0} }
+  @media (min-width:640px){ body.picking .claim{max-width:780px;margin-top:0} .calbox{display:grid;grid-template-columns:1fr 1fr} .cal{padding:16px 22px 20px} #times{border-top:0;border-left:1.5px solid #ececec;padding:20px 22px;min-height:366px} #times .hint{display:grid;place-items:center;height:100%} .pick .slots button{min-height:40px;font-size:15px} .pick .btn{max-width:440px;margin-left:auto;margin-right:auto} body.picking .hstats{display:none} }
+  body.picking .hero h1,body.picking .hero .sub{display:none}
+  .pick .btn{scroll-margin-bottom:14px}
   .thanks{text-align:center;padding:8px 0}
   .thanks .tick{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--yellow);position:relative;animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
   .thanks .tick::after{content:"";position:absolute;left:23px;top:15px;width:14px;height:26px;border:solid #0b0b0b;border-width:0 5px 5px 0;transform:rotate(45deg)}
@@ -486,23 +522,38 @@
           <button class="btn" type="submit" data-cta>Meld je aan</button>
         </div>
         <p class="err" id="telerr">Vul je nummer in, 7 cijfers.</p>
-        <p class="note"><span class="open-only">Laat je nummer achter, dan bellen we je. Je plek staat vast na de eerste betaling.</span><span class="closed-only"><span data-closedwhy>De 5 plekken zijn weg.</span> Laat je nummer achter, dan kom je op de wachtlijst. We bellen je zodra er weer plek is.</span> Geen reclame.</p>
+        <p class="note"><span class="open-only">Laat je nummer achter en kies zelf wanneer we je bellen. Je plek staat vast na de eerste betaling.</span><span class="closed-only"><span data-closedwhy>De 5 plekken zijn weg.</span> Laat je nummer achter, dan kom je op de wachtlijst. We bellen je zodra er weer plek is.</span> Geen reclame.</p>
       </form>
 
       <div id="s2" class="step hidden">
         <h3>Je nummer staat erin. Nog even dit:</h3>
         <label class="lbl" for="pname">Je naam</label>
         <input class="field" id="pname" autocomplete="name" placeholder="Bijvoorbeeld Rachel">
-        <label class="lbl" for="bname">Naam van je zaak</label>
-        <input class="field" id="bname" autocomplete="organization" placeholder="Bijvoorbeeld Rachel's Bakery">
-        <p class="err" id="s2err">Vul je naam en de naam van je zaak in.</p>
-        <button class="btn" type="button" id="s2go">Meld me aan</button>
+        <p class="err" id="s2err">Vul je naam in.</p>
+        <button class="btn" type="button" id="s2go">Verder</button>
+      </div>
+
+      <!-- Michio 2027-01-01: they pick their own call moment. Times come from /api/belafspraak (lead bot), no times = the old thank-you -->
+      <div id="s4" class="step hidden pick">
+        <h3 id="pickh" tabindex="-1">Wanneer kunnen we je bellen?</h3>
+        <p class="lead">Kies een dag en een tijd die jou uitkomt. Het gesprek is gratis en duurt ongeveer een half uur.</p>
+        <div class="calbox">
+          <div class="cal">
+            <div class="calhead"><button type="button" id="calprev" aria-label="Vorige maand">&#8249;</button><p id="calmonth" aria-live="polite"></p><button type="button" id="calnext" aria-label="Volgende maand">&#8250;</button></div>
+            <div class="calgrid wk" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>
+            <div class="calgrid" id="days"></div>
+          </div>
+          <div id="times" aria-live="polite"></div>
+        </div>
+        <p class="err" id="s4err" role="alert"></p>
+        <button class="btn" type="button" id="s4go" disabled>Kies een tijd</button>
       </div>
 
       <div id="s3" class="step hidden done thanks">
         <div class="tick" aria-hidden="true"></div>
         <h3>Bedankt<span id="tyname"></span>!</h3>
         <p class="lead" id="tytext">Je aanmelding is binnen. We bellen je zo snel mogelijk, meestal al binnen een dag.</p>
+        <button type="button" class="again hidden" id="again">Andere tijd kiezen</button>
       </div>
     </div>
 
@@ -606,6 +657,8 @@ const TOTAL = 5, HALF = 3;   // first 3 that pay the first half get 50% off, the
 // Stopt maandag 11 jan 2027 23:59 Paramaribo (UTC-3).
 // The server's deadline wins as soon as it answers. ?end= and ?demo= only work outside the real domain.
 const PROD = /(^|\.)(omzetto\.com|growthforgeai\.org)$/.test(location.hostname);
+// ?proef=1 on a preview link: real free times, but nothing is saved or sent
+const TEST = !PROD && new URLSearchParams(location.search).has('proef');
 let DEADLINE = new Date((!PROD && new URLSearchParams(location.search).get('end')) || '2027-01-12T02:59:59Z');
 const API = '/api/actie10';
 let LIVE = false, serverLeft = null, serverHalf = null;
@@ -624,17 +677,17 @@ const api = {
     if(LIVE||PROD) post({phone, ref:ref||'', page:location.href, hp:document.getElementById('hp')?.value||''});   // number saved straight away
     return s.me
   },
-  async complete(name, business){
+  async complete(name){
     const s=store.get(); if(!s.me) return {ok:false};
     if(LIVE||PROD){   // on the real site a sign-up is never faked: no server = error with a WhatsApp link
-      const j = await post({phone:s.me.phone, name, business, ref:s.me.ref||'', page:location.href});
+      const j = await post({phone:s.me.phone, name, ref:s.me.ref||'', page:location.href});
       if(!j) return {ok:false, error:'net'};
       if(j.left!=null) serverLeft=j.left;
       if(j.halfLeft!=null) serverHalf=j.halfLeft;
       s.me.wait=!!j.wait;
       if(!j.ok) return j;
     }
-    s.me.name=name; s.me.business=business; s.me.type=business; store.set(s);
+    s.me.name=name; store.set(s);
     return {ok:true}
   },
   me(){ return store.get().me }
@@ -666,7 +719,7 @@ function paint(){
   });
 }
 paint();
-fetch(API).then(r=>r.ok?r.json():null).then(j=>{ if(j && j.ok && typeof j.left==='number'){ LIVE=true; serverLeft=j.left; serverHalf=j.halfLeft??null; if(j.deadline && (PROD || !params.get('end'))) DEADLINE=new Date(j.deadline); tick() ; paint() } }).catch(()=>{});
+if(!TEST) fetch(API).then(r=>r.ok?r.json():null).then(j=>{ if(j && j.ok && typeof j.left==='number'){ LIVE=true; serverLeft=j.left; serverHalf=j.halfLeft??null; if(j.deadline && (PROD || !params.get('end'))) DEADLINE=new Date(j.deadline); tick() ; paint() } }).catch(()=>{});
 
 /* ---------- timer + end date ---------- */
 const DAYS=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'], MONS=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
@@ -688,7 +741,7 @@ const r = (params.get('r')||'').toUpperCase();
 if(r){ const name = refs[r]; const el=document.getElementById('refline'); el.textContent = (name? name+' stuurde je dit.' : 'Een vriend stuurde je dit.'); el.classList.remove('hidden') }
 
 /* ---------- steps ---------- */
-const show = id => ['s1','s2','s3'].forEach(s=>document.getElementById(s).classList.toggle('hidden', s!==id));
+const show = id => { ['s1','s2','s3','s4'].forEach(s=>document.getElementById(s).classList.toggle('hidden', s!==id)); document.body.classList.toggle('picking', id==='s4') };
 
 document.getElementById('s1').addEventListener('submit', e=>{
   e.preventDefault();
@@ -702,14 +755,14 @@ document.getElementById('s1').addEventListener('submit', e=>{
 });
 document.getElementById('s2go').addEventListener('click', async ()=>{
   const btn=document.getElementById('s2go'), err=document.getElementById('s2err');
-  const pn=document.getElementById('pname').value.trim(), bn=document.getElementById('bname').value.trim();
-  const ok = pn.length>1 && bn.length>1;
-  err.textContent='Vul je naam en de naam van je zaak in.';
+  const pn=document.getElementById('pname').value.trim();
+  const ok = pn.length>1;
+  err.textContent='Vul je naam in.';
   err.style.display = ok?'none':'block';
-  if(!ok){ (pn.length>1?document.getElementById('bname'):document.getElementById('pname')).focus(); return }
+  if(!ok){ document.getElementById('pname').focus(); return }
   if(btn.disabled) return;
   btn.disabled=true;
-  const res = await api.complete(pn, bn);
+  const res = await api.complete(pn);
   btn.disabled=false;
   if(!res.ok){
     err.innerHTML='Er ging iets mis. Probeer het nog een keer, of <a href="https://wa.me/5977422735?text=Hoi%2C%20ik%20heb%20een%20zaak%20met%20personeel%20en%20wil%20mijn%20zaak%20upgraden.">stuur ons een WhatsApp</a>.'; err.style.display='block'; return
@@ -717,14 +770,85 @@ document.getElementById('s2go').addEventListener('click', async ()=>{
   paint();
   if(window.fbq) fbq('track','Lead',{content_name:'actie-10'});
   if(window.gtag) gtag('event','actie10_signup');
-  document.getElementById('tyname').textContent=pn?', '+pn.split(' ')[0]:''; thanks(); show('s3');
+  document.getElementById('tyname').textContent=pn?', '+pn.split(' ')[0]:'';
+  btn.disabled=true; await askTime(); btn.disabled=false;
 });
+
+/* ---------- pick your own call moment ---------- */
+const CALLS = '/api/belafspraak', $ = id => document.getElementById(id);
+let callDays = [], pickDay = null, pickTime = '', calYm = '';
+async function loadDays(){
+  try{ const r = await fetch(CALLS,{signal:AbortSignal.timeout(8000)}); const j = await r.json(); callDays = (j.ok && j.days) || [] }
+  catch(e){ callDays = [] }
+  return callDays.length>0
+}
+// Waiting list: no call moment yet, they get a call when there is room. No times or no connection: the normal thank-you.
+async function askTime(){
+  const m = api.me();
+  if((m && m.wait) || !(await loadDays())){ thanks(); show('s3'); return }
+  pickDay = null; pickTime=''; calYm = callDays[0].date.slice(0,7); $('s4err').style.display='none'; paintDays(); show('s4');
+  $('pickh').focus({preventScroll:true});
+  toView('s4');
+}
+const MONTH=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+function paintDays(){
+  const [y,m]=calYm.split('-').map(Number), first=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7, last=new Date(Date.UTC(y,m,0)).getUTCDate();
+  const yms=callDays.map(d=>d.date.slice(0,7)), free=new Map(callDays.map(d=>[d.date,d]));
+  $('calmonth').textContent=`${MONTH[m-1]} ${y}`; $('calprev').disabled=!yms.some(x=>x<calYm); $('calnext').disabled=!yms.some(x=>x>calYm);
+  const cells=Array.from({length:first},()=>document.createElement('i'));
+  for(let n=1;n<=last;n++){
+    const d=free.get(`${calYm}-${pad(n)}`), c=document.createElement(d?'button':'span'); c.textContent=n;
+    if(d){ c.type='button'; c.setAttribute('aria-label',d.label); c.setAttribute('aria-pressed',d===pickDay); c.className=d===pickDay?'on':'';
+      c.addEventListener('click',()=>{ pickDay=d; pickTime=''; $('s4err').style.display='none'; $('days').querySelectorAll('button').forEach(x=>{ x.classList.toggle('on',x===c); x.setAttribute('aria-pressed',x===c) }); paintTimes(); if(mobile.matches) $('s4go').scrollIntoView({block:'end',behavior:'smooth'}) }) }
+    cells.push(c);
+  }
+  $('days').replaceChildren(...cells); paintTimes();
+}
+for(const [id,step] of [['calprev',-1],['calnext',1]]) $(id).addEventListener('click',()=>{ const [y,m]=calYm.split('-').map(Number); calYm=new Date(Date.UTC(y,m-1+step,1)).toISOString().slice(0,7); paintDays() });
+// after a step change the new step starts right under the menu bar
+function toView(id){ const top=$(id).getBoundingClientRect().top, bar=document.querySelector('.top').offsetHeight; if(top<bar || top>innerHeight*.45) scrollBy({top:top-bar-18,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}) }
+function paintTimes(){
+  const box=$('times'); box.replaceChildren();
+  const top=document.createElement('p'); top.className=pickDay?'dayname':'hint'; top.textContent=pickDay?pickDay.label:'Kies eerst een dag.'; box.append(top);
+  if(!pickDay){ paintGo(); return }
+  for(const [name,list] of [['Ochtend',pickDay.slots.filter(s=>s.time<'12:00')],['Middag',pickDay.slots.filter(s=>s.time>='12:00')]]){
+    const free=list.filter(s=>s.free); if(!free.length) continue;
+    const h=document.createElement('p'); h.className='day'; h.textContent=name;
+    const g=document.createElement('div'); g.className='slots';
+    for(const s of free){ const b=document.createElement('button'); b.type='button'; b.textContent=s.time; b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',()=>{ pickTime=s.time; box.querySelectorAll('button').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on) }); paintGo(); $('s4go').scrollIntoView({block:'nearest'}) }); g.append(b) }
+    box.append(h,g);
+  }
+  paintGo();
+}
+function paintGo(){ if(!pickDay){ $('s4go').disabled=true; $('s4go').textContent='Kies een dag'; return } const [wd,n,mon]=pickDay.label.split(' '); $('s4go').disabled=!pickTime; $('s4go').textContent=pickTime?`Bel me ${wd} ${n} ${mon.slice(0,3)} om ${pickTime}`:'Kies een tijd' }
+$('s4go').addEventListener('click', async ()=>{
+  const btn=$('s4go'), err=$('s4err'), m=api.me(); if(btn.disabled || !m) return;
+  const day=pickDay, time=pickTime; btn.disabled=true; btn.textContent='Even geduld'; err.style.display='none';
+  let j={ok:true};
+  if(!TEST){ try{ const r=await fetch(CALLS,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phone:m.phone,name:m.name,date:day.date,time,page:location.href,hp:$('hp').value})}); j=await r.json() }catch(e){ j=null } }
+  if(!j || !j.ok){
+    if(j && (j.error==='taken' || j.error==='slot') && await loadDays()){ pickDay=callDays.find(d=>d.date===day.date)||null; pickTime=''; paintDays(); err.textContent='Die tijd is net weg. Kies een andere.' }
+    else { paintGo(); err.innerHTML='Er ging iets mis. Probeer het nog een keer, of <a href="https://wa.me/5977422735?text=Hoi%2C%20ik%20heb%20me%20net%20aangemeld%20en%20wil%20een%20tijd%20afspreken.">stuur ons een WhatsApp</a>.' }
+    err.style.display='block'; return
+  }
+  const s=store.get(); s.me.call={date:day.date,time,label:day.label}; store.set(s);
+  if(window.fbq) fbq('track','Schedule',{content_name:'actie-10'});
+  if(window.gtag) gtag('event','belmoment');
+  thanks(); show('s3'); toView('s3');
+});
+$('again').addEventListener('click', askTime);
 
 
 /* ---------- restore where this visitor was ---------- */
-function thanks(){ const m=api.me(); if(m && m.wait) document.getElementById('tytext').textContent='Je staat op de wachtlijst. We bellen je zodra er weer plek is.' }
+function thanks(){
+  const m=api.me(), el=document.getElementById('tytext'), again=document.getElementById('again'); again.classList.add('hidden');
+  if(m && m.wait) el.textContent='Je staat op de wachtlijst. We bellen je zodra er weer plek is.';
+  else if(m && m.call){ const ph=m.phone.replace(/^\+597(\d{3})(\d{4})$/,'+597\u00a0$1\u2011$2'); el.textContent=`We bellen je ${m.call.label} om ${m.call.time} uur op ${ph}.`; again.classList.remove('hidden') }
+}
 const me = api.me();
-if(me && me.type){ thanks(); show('s3') } else if(me) show('s2');
+const callDone = me && me.call && Date.parse(`${me.call.date}T${me.call.time}:00-03:00`) < Date.now();
+if(me && (me.name || me.type)){ if(callDone) delete me.call; thanks(); show('s3') } else if(me) show('s2');
 
 /* ---------- button-first opt-in (mobile) ---------- */
 const claimBox=document.getElementById('claim'), tel=document.getElementById('tel');
